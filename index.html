@@ -11,364 +11,233 @@
   
 </body>
 
-</html<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<title>Neha Birthday 🎉</title>  <style>  
-body{  
-  margin:0;  
-  font-family:sans-serif;  
-  color:white;  
-  overflow:hidden;  
-  
-  /* 🌈 animated background */  
-  background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff0066);  
-  background-size:400% 400%;  
-  animation:bg 10s ease infinite;  
-}  
-  
-@keyframes bg{  
-  0%{background-position:0% 50%;}  
-  50%{background-position:100% 50%;}  
-  100%{background-position:0% 50%;}  <!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<title>Neha Birthday 🎉</title>  <style>  
-body{  
-  margin:0;  
-  font-family:sans-serif;  
-  color:white;  
-  overflow:hidden;  
-  
-  /* 🌈 animated background */  
-  background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff0066);  
-  background-size:400% 400%;  
-  animation:bg 10s ease infinite;  
-}  
-  
-@keyframes bg{  
-  0%{background-position:0% 50%;}  
-  50%{background-position:100% 50%;}  
-  100%{background-position:0% 50%;}  
-}  
-  
-canvas{  
-  position:fixed;  
-  top:0;  
-  left:0;  
-  z-index:0;  
-}  
-  
-/* screens */  
-.screen{  
-  display:none;  
-  height:100vh;  
-  justify-content:center;  
-  align-items:center;  
-  flex-direction:column;  
-  position:relative;  
-  z-index:2;  
-  text-align:center;  
-}  
-  
-.active{  
-  display:flex;  
-}  
-  
-button{  
-  padding:12px 25px;  
-  border:none;  
-  background:hotpink;  
-  color:white;  
-  border-radius:10px;  
-  margin-top:20px;  
-  cursor:pointer;  
-}  
-  
-.glow{  
-  color:hotpink;  
-  text-shadow:0 0 10px hotpink;  
-}  
-  
-.float{  
-  animation:float 3s infinite ease-in-out;  
-}  
-  
-@keyframes float{  
-  0%,100%{transform:translateY(0);}  
-  50%{transform:translateY(-10px);}  
-}  
-  
-/* gallery */  
-.gallery{  
-  display:grid;  
-  grid-template-columns:repeat(3,1fr);  
-  gap:10px;  
-  margin-top:20px;  
-}  
-  
-.gallery img{  
-  width:90px;  
-  height:90px;  
-  object-fit:cover;  
-  border-radius:10px;  
-  box-shadow:0 0 10px hotpink;  
-  transition:0.3s;  
-}  
-  
-.gallery img:hover{  
-  transform:scale(1.2);  
-}  
-</style>  </head>  <body>  <canvas id="c"></canvas>
+</html><!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kuposhit</title>
+    
+    <!-- Google Fonts for Cute Gujarati & English text -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;600;800&family=Nunito:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Overall Cute Theme & Background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Baloo Bhai 2', 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffc3d1 100%);
+            /* Aap apna background image yaha add kar sakte hai: 
+               background-image: url('YOUR_BACKGROUND.jpg'); background-size: cover; */
+            color: #d6336c;
+            overflow: hidden; /* Prevents scrollbars */
+            text-align: center;
+        }
 
-<audio id="bgm" loop>  
-  <source src="music.mp3" type="audio/mp3">  
-</audio>  <!-- SCREEN 1 -->  <div class="screen active" id="s1">  
-  <h1 class="glow float">🎉 It's Your Day 🎉</h1>  
-  <button onclick="go(2)">Click Here</button>  
-</div>  <!-- SCREEN 2 -->  <div class="screen" id="s2">  
-  <h1 class="glow">🎂 Happy Birthday Neha 🎂</h1>  
-  <button onclick="go(3)">Next</button>  
-</div>  <!-- SCREEN 3 -->  <div class="screen" id="s3">  
-  <h2>Wishing you happiness 💖</h2>  
-  <button onclick="go(4)">Next</button>  
-</div>  <!-- SCREEN 4 -->  <div class="screen" id="s4">  
-  <h2>💌 Dear Neha</h2>  
-  <p>You are special ✨</p>  
-  <button onclick="go(5)">Next</button>  
-</div>  <!-- SCREEN 5 -->  <div class="screen" id="s5">  
-  <h2 class="glow">🎉 Happy Birthday 🎉</h2>  
-  <button onclick="go(6)">Memory 📸</button>  
-</div>  <!-- SCREEN 6 MEMORY -->  <div class="screen" id="s6">  
-  <h2 class="glow">📸 Memory Gallery</h2>    <div class="gallery">  
-    <img src="1.jpg">  
-    <img src="2.jpg">  
-    <img src="3.jpg">  
-    <img src="4.jpg">  
-    <img src="5.jpg">  
-    <img src="6.jpg">  
-    <img src="7.jpg">  
-    <img src="8.jpg">  
-    <img src="9.jpg">  
-    <img src="10.jpg">  
-    <img src="11.jpg">  
-    <img src="12.jpg">  
-  </div>  
-</div>  <script>  
-  
-/* screen switch */  
-function go(n){  
-  document.querySelectorAll(".screen").forEach(s=>{  
-    s.classList.remove("active");  
-  });  
-  
-  document.getElementById("s"+n).classList.add("active");  
-  
-  document.getElementById("bgm").play().catch(()=>{});  
-}  
-  
-/* particles */  
-const c=document.getElementById("c");  
-const ctx=c.getContext("2d");  
-  
-c.width=window.innerWidth;  
-c.height=window.innerHeight;  
-  
-let p=[];  
-  
-function add(){  
-  for(let i=0;i<15;i++){  
-    p.push({  
-      x:Math.random()*c.width,  
-      y:Math.random()*c.height,  
-      vx:(Math.random()-0.5)*2,  
-      vy:(Math.random()-0.5)*2,  
-      a:1  
-    });  
-  }  
-}  
-  
-function draw(){  
-  ctx.fillStyle="rgba(0,0,0,0.2)";  
-  ctx.fillRect(0,0,c.width,c.height);  
-  
-  p.forEach((e,i)=>{  
-    e.x+=e.vx;  
-    e.y+=e.vy;  
-    e.a-=0.01;  
-  
-    ctx.fillStyle=`rgba(255,105,180,${e.a})`;  
-    ctx.fillRect(e.x,e.y,2,2);  
-  
-    if(e.a<=0) p.splice(i,1);  
-  });  
-  
-  requestAnimationFrame(draw);  
-}  
-  
-setInterval(add,800);  
-draw();  
-  
-</script>  </body>  
-</html>  Iss me tu jo last screen me jo photos aarahe he usko thoda bada bana de or sab screen ke piche background lagade or 3d cack cutting bhi add karde
-}  
-  
-canvas{  
-  position:fixed;  
-  top:0;  
-  left:0;  
-  z-index:0;  
-}  
-  
-/* screens */  
-.screen{  
-  display:none;  
-  height:100vh;  
-  justify-content:center;  
-  align-items:center;  
-  flex-direction:column;  
-  position:relative;  
-  z-index:2;  
-  text-align:center;  
-}  
-  
-.active{  
-  display:flex;  
-}  
-  
-button{  
-  padding:12px 25px;  
-  border:none;  
-  background:hotpink;  
-  color:white;  
-  border-radius:10px;  
-  margin-top:20px;  
-  cursor:pointer;  
-}  
-  
-.glow{  
-  color:hotpink;  
-  text-shadow:0 0 10px hotpink;  
-}  
-  
-.float{  
-  animation:float 3s infinite ease-in-out;  
-}  
-  
-@keyframes float{  
-  0%,100%{transform:translateY(0);}  
-  50%{transform:translateY(-10px);}  
-}  
-  
-/* gallery */  
-.gallery{  
-  display:grid;  
-  grid-template-columns:repeat(3,1fr);  
-  gap:10px;  
-  margin-top:20px;  
-}  
-  
-.gallery img{  
-  width:90px;  
-  height:90px;  
-  object-fit:cover;  
-  border-radius:10px;  
-  box-shadow:0 0 10px hotpink;  
-  transition:0.3s;  
-}  
-  
-.gallery img:hover{  
-  transform:scale(1.2);  
-}  
-</style>  </head>  <body>  <canvas id="c"></canvas>
+        /* Screen Container */
+        .screen {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+        
+        .active {
+            display: flex;
+            animation: fadeIn 1s ease-in;
+        }
 
-<audio id="bgm" loop>  
-  <source src="music.mp3" type="audio/mp3">  
-</audio>  <!-- SCREEN 1 -->  <div class="screen active" id="s1">  
-  <h1 class="glow float">🎉 It's Your Day 🎉</h1>  
-  <button onclick="go(2)">Click Here</button>  
-</div>  <!-- SCREEN 2 -->  <div class="screen" id="s2">  
-  <h1 class="glow">🎂 Happy Birthday Neha 🎂</h1>  
-  <button onclick="go(3)">Next</button>  
-</div>  <!-- SCREEN 3 -->  <div class="screen" id="s3">  
-  <h2>Wishing you happiness 💖</h2>  
-  <button onclick="go(4)">Next</button>  
-</div>  <!-- SCREEN 4 -->  <div class="screen" id="s4">  
-  <h2>💌 Dear Neha</h2>  
-  <p>You are special ✨</p>  
-  <button onclick="go(5)">Next</button>  
-</div>  <!-- SCREEN 5 -->  <div class="screen" id="s5">  
-  <h2 class="glow">🎉 Happy Birthday 🎉</h2>  
-  <button onclick="go(6)">Memory 📸</button>  
-</div>  <!-- SCREEN 6 MEMORY -->  <div class="screen" id="s6">  
-  <h2 class="glow">📸 Memory Gallery</h2>    <div class="gallery">  
-    <img src="1.jpg">  
-    <img src="2.jpg">  
-    <img src="3.jpg">  
-    <img src="4.jpg">  
-    <img src="5.jpg">  
-    <img src="6.jpg">  
-    <img src="7.jpg">  
-    <img src="8.jpg">  
-    <img src="9.jpg">  
-    <img src="10.jpg">  
-    <img src="11.jpg">  
-    <img src="12.jpg">  
-  </div>  
-</div>  <script>  
-  
-/* screen switch */  
-function go(n){  
-  document.querySelectorAll(".screen").forEach(s=>{  
-    s.classList.remove("active");  
-  });  
-  
-  document.getElementById("s"+n).classList.add("active");  
-  
-  document.getElementById("bgm").play().catch(()=>{});  
-}  
-  
-/* particles */  
-const c=document.getElementById("c");  
-const ctx=c.getContext("2d");  
-  
-c.width=window.innerWidth;  
-c.height=window.innerHeight;  
-  
-let p=[];  
-  
-function add(){  
-  for(let i=0;i<15;i++){  
-    p.push({  
-      x:Math.random()*c.width,  
-      y:Math.random()*c.height,  
-      vx:(Math.random()-0.5)*2,  
-      vy:(Math.random()-0.5)*2,  
-      a:1  
-    });  
-  }  
-}  
-  
-function draw(){  
-  ctx.fillStyle="rgba(0,0,0,0.2)";  
-  ctx.fillRect(0,0,c.width,c.height);  
-  
-  p.forEach((e,i)=>{  
-    e.x+=e.vx;  
-    e.y+=e.vy;  
-    e.a-=0.01;  
-  
-    ctx.fillStyle=`rgba(255,105,180,${e.a})`;  
-    ctx.fillRect(e.x,e.y,2,2);  
-  
-    if(e.a<=0) p.splice(i,1);  
-  });  
-  
-  requestAnimationFrame(draw);  
-}  
-  
-setInterval(add,800);  
-draw();  
-  
-</script>  </body>  
-</html> 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        p { font-size: 1.5rem; line-height: 1.6; }
+        .tap-hint { font-size: 1rem; color: #ff6b81; margin-top: 30px; animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Realistic-ish Cake Cutting using CSS */
+        .cake-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+        .cake-part {
+            font-size: 120px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .cake-left { clip-path: inset(0 50% 0 0); }
+        .cake-right { clip-path: inset(0 0 0 50%); }
+        
+        .cake-container.cut .cake-left {
+            transform: translateX(-40px) translateY(10px) rotate(-15deg);
+        }
+        .cake-container.cut .cake-right {
+            transform: translateX(40px) translateY(10px) rotate(15deg);
+        }
+
+        /* Image Grid for Screen 4 */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .image-gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Floating Cute Hearts Background */
+        .hearts-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <!-- Yaha apna music add karein -->
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Hearts Container -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <!-- Screen 1: Intro -->
+    <div class="screen active" id="screen1" onclick="startJourney()">
+        <h1>🎉 જન્મદિનની હાર્દિક શુભકામનાઓ!<br>🎈✨ Kuposhit</h1>
+        <div class="tap-hint">(Tap anywhere to start)</div>
+    </div>
+
+    <!-- Screen 2: Cake Cutting -->
+    <div class="screen" id="screen2">
+        <h1>ચાલો કેક કાપીએ! 🎂</h1>
+        <p>Tap on the cake to cut it</p>
+        <div class="cake-container" id="cake" onclick="cutCake()">
+            <div class="cake-part cake-left">🎂</div>
+            <div class="cake-part cake-right">🎂</div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Wish -->
+    <div class="screen" id="screen3" onclick="nextScreen('screen4')">
+        <p>
+            જન્મદિનની શુભેચ્છા 💖🎂<br><br>
+            આજનો દિવસ તારા માટે ખૂબ જ ખાસ રહે 🌸<br><br>
+            તારી જિંદગી હંમેશા ખુશીઓ 😊, સફળતા 🌟 અને પ્રેમ 💖 થી ભરેલી રહે 💫<br><br>
+            દરેક નવું વર્ષ તને વધુ સુંદર અને ખુશહાલ બનાવે 🎂🎁<br><br>
+            ✨ હંમેશા હસતા રહેજે અને ખુશ રહેજે ✨
+        </p>
+        <div class="tap-hint">(Tap to see memories)</div>
+    </div>
+
+    <!-- Screen 4: Images -->
+    <div class="screen" id="screen4" onclick="nextScreen('screen5')">
+        <div class="image-gallery">
+            <!-- Yaha apni photos add karein -->
+            <img src="photo.jpg" alt="Memory 1">
+            <img src="photo 2.jpg" alt="Memory 2">
+            <img src="photo 3.jpg" alt="Memory 3">
+            <img src="photo 4.jpg" alt="Memory 4">
+        </div>
+        <div class="tap-hint">(Tap for final message)</div>
+    </div>
+
+    <!-- Screen 5: Ending -->
+    <div class="screen" id="screen5">
+        <p>
+            જન્મદિનની ઘણી ઘણી શુભકામનાઓ 💖🎂<br>
+            તારી જિંદગી ખુશીઓથી ભરાઈ જાય 🌸<br>
+            હંમેશા હસતી રહેજે kuposhit 😊✨
+        </p>
+        <h2 style="margin-top: 30px; font-family: 'Nunito', sans-serif;">- jess</h2>
+    </div>
+
+    <script>
+        // Floating hearts effect
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = ['💖', '🌸', '✨', '🎈'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3-6 seconds
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px'; // 15-30px
+                container.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 6000);
+            }, 300);
+        }
+        createHearts();
+
+        // Screen Transitions
+        function startJourney() {
+            // Play music on first interaction
+            document.getElementById('bgMusic').play();
+            nextScreen('screen2');
+        }
+
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Cake Cutting Logic
+        let isCakeCut = false;
+        function cutCake() {
+            if (isCakeCut) return;
+            isCakeCut = true;
+            
+            // Add cut animation class
+            document.getElementById('cake').classList.add('cut');
+            
+            // Wait for 2.5 seconds to show the cut cake, then move to screen 3
+            setTimeout(() => {
+                nextScreen('screen3');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
