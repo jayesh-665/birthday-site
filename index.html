@@ -11,123 +11,364 @@
   
 </body>
 
-</html<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Happy Birthday 💖</title>
-
-<style>
-body {
-  margin: 0;
-  font-family: 'Arial', sans-serif;
-  text-align: center;
-  background: linear-gradient(135deg, #ff758c, #ff7eb3);
-  color: white;
-  overflow: hidden;
-}
-
-/* Floating hearts animation */
-.heart {
-  position: absolute;
-  color: white;
-  font-size: 20px;
-  animation: float 5s linear infinite;
-}
-
-@keyframes float {
-  0% {transform: translateY(100vh); opacity: 1;}
-  100% {transform: translateY(-10vh); opacity: 0;}
-}
-
-.container {
-  margin-top: 80px;
-}
-
-h1 {
-  font-size: 45px;
-}
-
-img {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  border: 5px solid white;
-  margin-top: 20px;
-}
-
-button {
-  margin-top: 20px;
-  padding: 12px 25px;
-  font-size: 18px;
-  border: none;
-  border-radius: 25px;
-  background: white;
-  color: #ff4b2b;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #ff4b2b;
-  color: white;
-}
-</style>
-
-</head>
-<body>
-
-<!-- Music -->
-<audio id="bgmusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<button onclick="playMusic()">Play Music 🎵</button>
-
-<script>
-function playMusic() {
-  document.getElementById("bgmusic").play();
-}
-</script>
+</html<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<title>Neha Birthday 🎉</title>  <style>  
+body{  
+  margin:0;  
+  font-family:sans-serif;  
+  color:white;  
+  overflow:hidden;  
   
+  /* 🌈 animated background */  
+  background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff0066);  
+  background-size:400% 400%;  
+  animation:bg 10s ease infinite;  
+}  
+  
+@keyframes bg{  
+  0%{background-position:0% 50%;}  
+  50%{background-position:100% 50%;}  
+  100%{background-position:0% 50%;}  <!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<title>Neha Birthday 🎉</title>  <style>  
+body{  
+  margin:0;  
+  font-family:sans-serif;  
+  color:white;  
+  overflow:hidden;  
+  
+  /* 🌈 animated background */  
+  background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#ff0066);  
+  background-size:400% 400%;  
+  animation:bg 10s ease infinite;  
+}  
+  
+@keyframes bg{  
+  0%{background-position:0% 50%;}  
+  50%{background-position:100% 50%;}  
+  100%{background-position:0% 50%;}  
+}  
+  
+canvas{  
+  position:fixed;  
+  top:0;  
+  left:0;  
+  z-index:0;  
+}  
+  
+/* screens */  
+.screen{  
+  display:none;  
+  height:100vh;  
+  justify-content:center;  
+  align-items:center;  
+  flex-direction:column;  
+  position:relative;  
+  z-index:2;  
+  text-align:center;  
+}  
+  
+.active{  
+  display:flex;  
+}  
+  
+button{  
+  padding:12px 25px;  
+  border:none;  
+  background:hotpink;  
+  color:white;  
+  border-radius:10px;  
+  margin-top:20px;  
+  cursor:pointer;  
+}  
+  
+.glow{  
+  color:hotpink;  
+  text-shadow:0 0 10px hotpink;  
+}  
+  
+.float{  
+  animation:float 3s infinite ease-in-out;  
+}  
+  
+@keyframes float{  
+  0%,100%{transform:translateY(0);}  
+  50%{transform:translateY(-10px);}  
+}  
+  
+/* gallery */  
+.gallery{  
+  display:grid;  
+  grid-template-columns:repeat(3,1fr);  
+  gap:10px;  
+  margin-top:20px;  
+}  
+  
+.gallery img{  
+  width:90px;  
+  height:90px;  
+  object-fit:cover;  
+  border-radius:10px;  
+  box-shadow:0 0 10px hotpink;  
+  transition:0.3s;  
+}  
+  
+.gallery img:hover{  
+  transform:scale(1.2);  
+}  
+</style>  </head>  <body>  <canvas id="c"></canvas>
 
+<audio id="bgm" loop>  
+  <source src="music.mp3" type="audio/mp3">  
+</audio>  <!-- SCREEN 1 -->  <div class="screen active" id="s1">  
+  <h1 class="glow float">🎉 It's Your Day 🎉</h1>  
+  <button onclick="go(2)">Click Here</button>  
+</div>  <!-- SCREEN 2 -->  <div class="screen" id="s2">  
+  <h1 class="glow">🎂 Happy Birthday Neha 🎂</h1>  
+  <button onclick="go(3)">Next</button>  
+</div>  <!-- SCREEN 3 -->  <div class="screen" id="s3">  
+  <h2>Wishing you happiness 💖</h2>  
+  <button onclick="go(4)">Next</button>  
+</div>  <!-- SCREEN 4 -->  <div class="screen" id="s4">  
+  <h2>💌 Dear Neha</h2>  
+  <p>You are special ✨</p>  
+  <button onclick="go(5)">Next</button>  
+</div>  <!-- SCREEN 5 -->  <div class="screen" id="s5">  
+  <h2 class="glow">🎉 Happy Birthday 🎉</h2>  
+  <button onclick="go(6)">Memory 📸</button>  
+</div>  <!-- SCREEN 6 MEMORY -->  <div class="screen" id="s6">  
+  <h2 class="glow">📸 Memory Gallery</h2>    <div class="gallery">  
+    <img src="1.jpg">  
+    <img src="2.jpg">  
+    <img src="3.jpg">  
+    <img src="4.jpg">  
+    <img src="5.jpg">  
+    <img src="6.jpg">  
+    <img src="7.jpg">  
+    <img src="8.jpg">  
+    <img src="9.jpg">  
+    <img src="10.jpg">  
+    <img src="11.jpg">  
+    <img src="12.jpg">  
+  </div>  
+</div>  <script>  
+  
+/* screen switch */  
+function go(n){  
+  document.querySelectorAll(".screen").forEach(s=>{  
+    s.classList.remove("active");  
+  });  
+  
+  document.getElementById("s"+n).classList.add("active");  
+  
+  document.getElementById("bgm").play().catch(()=>{});  
+}  
+  
+/* particles */  
+const c=document.getElementById("c");  
+const ctx=c.getContext("2d");  
+  
+c.width=window.innerWidth;  
+c.height=window.innerHeight;  
+  
+let p=[];  
+  
+function add(){  
+  for(let i=0;i<15;i++){  
+    p.push({  
+      x:Math.random()*c.width,  
+      y:Math.random()*c.height,  
+      vx:(Math.random()-0.5)*2,  
+      vy:(Math.random()-0.5)*2,  
+      a:1  
+    });  
+  }  
+}  
+  
+function draw(){  
+  ctx.fillStyle="rgba(0,0,0,0.2)";  
+  ctx.fillRect(0,0,c.width,c.height);  
+  
+  p.forEach((e,i)=>{  
+    e.x+=e.vx;  
+    e.y+=e.vy;  
+    e.a-=0.01;  
+  
+    ctx.fillStyle=`rgba(255,105,180,${e.a})`;  
+    ctx.fillRect(e.x,e.y,2,2);  
+  
+    if(e.a<=0) p.splice(i,1);  
+  });  
+  
+  requestAnimationFrame(draw);  
+}  
+  
+setInterval(add,800);  
+draw();  
+  
+</script>  </body>  
+</html>  Iss me tu jo last screen me jo photos aarahe he usko thoda bada bana de or sab screen ke piche background lagade or 3d cack cutting bhi add karde
+}  
+  
+canvas{  
+  position:fixed;  
+  top:0;  
+  left:0;  
+  z-index:0;  
+}  
+  
+/* screens */  
+.screen{  
+  display:none;  
+  height:100vh;  
+  justify-content:center;  
+  align-items:center;  
+  flex-direction:column;  
+  position:relative;  
+  z-index:2;  
+  text-align:center;  
+}  
+  
+.active{  
+  display:flex;  
+}  
+  
+button{  
+  padding:12px 25px;  
+  border:none;  
+  background:hotpink;  
+  color:white;  
+  border-radius:10px;  
+  margin-top:20px;  
+  cursor:pointer;  
+}  
+  
+.glow{  
+  color:hotpink;  
+  text-shadow:0 0 10px hotpink;  
+}  
+  
+.float{  
+  animation:float 3s infinite ease-in-out;  
+}  
+  
+@keyframes float{  
+  0%,100%{transform:translateY(0);}  
+  50%{transform:translateY(-10px);}  
+}  
+  
+/* gallery */  
+.gallery{  
+  display:grid;  
+  grid-template-columns:repeat(3,1fr);  
+  gap:10px;  
+  margin-top:20px;  
+}  
+  
+.gallery img{  
+  width:90px;  
+  height:90px;  
+  object-fit:cover;  
+  border-radius:10px;  
+  box-shadow:0 0 10px hotpink;  
+  transition:0.3s;  
+}  
+  
+.gallery img:hover{  
+  transform:scale(1.2);  
+}  
+</style>  </head>  <body>  <canvas id="c"></canvas>
 
-<div class="container">
-  <h1>🎂 Happy Birthday [Neha] 💖</h1>
-
-  <!-- Photo -->
-  <img src="photo.jpg" alt="Birthday Girl">
-
-  <p>You are special and make every moment beautiful ✨</p>
-
-  <button onclick="showMessage()">Click for Surprise 🎁</button>
-
-  <p id="msg"></p>
-</div>
-
-<script>
-// Surprise message
-function showMessage() {
-  document.getElementById("msg").innerHTML =
-  "💖 I wish you endless happiness, success and smiles 😊 Stay blessed always! 💕";
-}
-
-// Floating hearts
-function createHearts() {
-  const heart = document.createElement("div");
-  heart.classList.add("heart");
-  heart.innerHTML = "💖";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = Math.random() * 20 + 10 + "px";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 5000);
-}
-
-setInterval(createHearts, 300);
-</script>
-
-</body>
-</html>
+<audio id="bgm" loop>  
+  <source src="music.mp3" type="audio/mp3">  
+</audio>  <!-- SCREEN 1 -->  <div class="screen active" id="s1">  
+  <h1 class="glow float">🎉 It's Your Day 🎉</h1>  
+  <button onclick="go(2)">Click Here</button>  
+</div>  <!-- SCREEN 2 -->  <div class="screen" id="s2">  
+  <h1 class="glow">🎂 Happy Birthday Neha 🎂</h1>  
+  <button onclick="go(3)">Next</button>  
+</div>  <!-- SCREEN 3 -->  <div class="screen" id="s3">  
+  <h2>Wishing you happiness 💖</h2>  
+  <button onclick="go(4)">Next</button>  
+</div>  <!-- SCREEN 4 -->  <div class="screen" id="s4">  
+  <h2>💌 Dear Neha</h2>  
+  <p>You are special ✨</p>  
+  <button onclick="go(5)">Next</button>  
+</div>  <!-- SCREEN 5 -->  <div class="screen" id="s5">  
+  <h2 class="glow">🎉 Happy Birthday 🎉</h2>  
+  <button onclick="go(6)">Memory 📸</button>  
+</div>  <!-- SCREEN 6 MEMORY -->  <div class="screen" id="s6">  
+  <h2 class="glow">📸 Memory Gallery</h2>    <div class="gallery">  
+    <img src="1.jpg">  
+    <img src="2.jpg">  
+    <img src="3.jpg">  
+    <img src="4.jpg">  
+    <img src="5.jpg">  
+    <img src="6.jpg">  
+    <img src="7.jpg">  
+    <img src="8.jpg">  
+    <img src="9.jpg">  
+    <img src="10.jpg">  
+    <img src="11.jpg">  
+    <img src="12.jpg">  
+  </div>  
+</div>  <script>  
+  
+/* screen switch */  
+function go(n){  
+  document.querySelectorAll(".screen").forEach(s=>{  
+    s.classList.remove("active");  
+  });  
+  
+  document.getElementById("s"+n).classList.add("active");  
+  
+  document.getElementById("bgm").play().catch(()=>{});  
+}  
+  
+/* particles */  
+const c=document.getElementById("c");  
+const ctx=c.getContext("2d");  
+  
+c.width=window.innerWidth;  
+c.height=window.innerHeight;  
+  
+let p=[];  
+  
+function add(){  
+  for(let i=0;i<15;i++){  
+    p.push({  
+      x:Math.random()*c.width,  
+      y:Math.random()*c.height,  
+      vx:(Math.random()-0.5)*2,  
+      vy:(Math.random()-0.5)*2,  
+      a:1  
+    });  
+  }  
+}  
+  
+function draw(){  
+  ctx.fillStyle="rgba(0,0,0,0.2)";  
+  ctx.fillRect(0,0,c.width,c.height);  
+  
+  p.forEach((e,i)=>{  
+    e.x+=e.vx;  
+    e.y+=e.vy;  
+    e.a-=0.01;  
+  
+    ctx.fillStyle=`rgba(255,105,180,${e.a})`;  
+    ctx.fillRect(e.x,e.y,2,2);  
+  
+    if(e.a<=0) p.splice(i,1);  
+  });  
+  
+  requestAnimationFrame(draw);  
+}  
+  
+setInterval(add,800);  
+draw();  
+  
+</script>  </body>  
+</html> 
